@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Time Store</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <img src="img/logo.png">
+        <h1>TimeStore</h1>
+    </div>
+    <div>
+        <button id="btn-carrito">🛒 (<span id="contador">0</span>)</button>
+    </div>
+</header>
+
+<section class="marcas">
+    <img src="img/RlxLogo.jpg" onclick="filtrarMarca('Rolex')">
+    <img src="img/CsoLogo.jpg" onclick="filtrarMarca('Casio')">
+    <img src="img/TsstLogo.png" onclick="filtrarMarca('Tissot')">
+    <img src="img/OrntLogo.png" onclick="filtrarMarca('Orient')">
+    <img src="img/PtkLogo.jpg" onclick="filtrarMarca('Patek')">
+</section>
+
+<input id="buscador" placeholder="Buscar reloj..." onkeyup="buscar()">
+
+
+<main class="contenedor">
+
+<div class="producto" data-marca="Rolex">
+    <img src="img/Rlx1.webp" onclick="verImagen(this.src)">
+    <h2>Rolex RSP Bicolor Dorado Tablero Tornasol Azul</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐</div>
+    <p>$149.000 COP</p>
+    <button onclick="agregarCarrito('Rolex RSP Bicolor Dorado Tablero Tornasol Azul',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Rolex">
+    <img src="img/Rlx2.webp" onclick="verImagen(this.src)">
+    <h2>Rolex RSP Dorado Tablero Blanco Brillante</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐</div>
+    <p>$120.000 COP</p>
+    <button onclick="agregarCarrito('Rolex RSP Dorado Tablero Blanco Brillante',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Rolex">
+    <img src="img/Rlx3.webp" onclick="verImagen(this.src)">
+    <h2>Rolex Luxe Plateado Tablero Verde</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐</div>
+    <p>$155.000 COP</p>
+    <button onclick="agregarCarrito('Rolex Luxe Plateado Tablero Verde',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Rolex">
+    <img src="img/Rlx4.jpeg" onclick="verImagen(this.src)">
+    <h2>Rolex RSP Dorado Tablero Negro</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐</div>
+    <p>$140.000 COP</p>
+    <button onclick="agregarCarrito('Rolex RSP Dorado Tablero Negro',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Rolex">
+    <img src="img/Rlx5.jpeg" onclick="verImagen(this.src)">
+    <h2>Rolex RSP Dorado Tablero Dorado</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐</div>
+    <p>$140.000 COP</p>
+    <button onclick="agregarCarrito('Rolex RSP Dorado Tablero Dorado',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Rolex">
+    <img src="img/Rlx6.jpeg" onclick="verImagen(this.src)">
+    <h2>Rolex Oyster Luxe Dorado Tablero Plateado</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐</div>
+    <p>$155.000 COP</p>
+    <button onclick="agregarCarrito('Rolex Oyster Luxe Dorado Tablero Plateado',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Rolex">
+    <img src="img/Rlx7.jpeg" onclick="verImagen(this.src)">
+    <h2>Rolex Oyster Luxe Dorado Tablero Negro</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐</div>
+    <p>$130.000 COP</p>
+    <button onclick="agregarCarrito('Rolex Oyster Luxe Dorado Tablero Negro',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Rolex">
+    <img src="img/Rlx8.jpeg" onclick="verImagen(this.src)">
+    <h2>Rolex Oyster Luxe Bicolor Dorado Tablero Dorado</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐</div>
+    <p>$130.000 COP</p>
+    <button onclick="agregarCarrito('Rolex Oyster Luxe Bicolor Dorado Tablero Dorado',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Rolex">
+    <img src="img/Rlx9.jpeg" onclick="verImagen(this.src)">
+    <h2>Rolex Oyster Luxe Dorado Tablero Verde</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐</div>
+    <p>$140.000 COP</p>
+    <button onclick="agregarCarrito('Rolex Oyster Luxe Dorado Tablero Verde',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Rolex">
+    <img src="img/Rlx10.jpeg" onclick="verImagen(this.src)">
+    <h2>Rolex Oyster Luxe Dorado Tablero Dorado</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐</div>
+    <p>$120.000 COP</p>
+    <button onclick="agregarCarrito('Rolex Oyster Luxe Dorado Tablero Dorado',150000)">Comprar</button>
+</div>
+
+
+
+
+<div class="producto" data-marca="Casio">
+    <img src="img/Cso1.jpeg" onclick="verImagen(this.src)">
+    <h2>Casio Edfc Plateado Tablero Negro Plateado</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐</div>
+    <p>$155.000 COP</p>
+    <button onclick="agregarCarrito('Casio Edfc Plateado Tablero Negro Plateado',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Casio">
+    <img src="img/Cso2.jpeg" onclick="verImagen(this.src)">
+    <h2>Casio Edfc Plateado Tablero Blanco Azul</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐</div>
+    <p>$155.000 COP</p>
+    <button onclick="agregarCarrito('Casio Edfc Plateado Tablero Blanco Azul',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Casio">
+    <img src="img/Cso3.jpeg" onclick="verImagen(this.src)">
+    <h2>Casio Edfc Negro Tablero Negro Oro Rosa</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐</div>
+    <p>$155.000 COP</p>
+    <button onclick="agregarCarrito('Casio Edfc Negro Tablero Negro Oro Rosa',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Casio">
+    <img src="img/Cso4.jpeg" onclick="verImagen(this.src)">
+    <h2>Casio Edfc New Plateado Dorado Tablero Negro</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐</div>
+    <p>$155.000 COP</p>
+    <button onclick="agregarCarrito('Casio Edfc New Plateado Dorado Tablero Negro',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Casio">
+    <img src="img/Cso5.jpeg" onclick="verImagen(this.src)">
+    <h2>Casio Edfc Bicolor Dorado Tablero Blanco Dorado</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐</div>
+    <p>$120.000 COP</p>
+    <button onclick="agregarCarrito('Casio Edfc Bicolor Dorado Tablero Blanco Dorado',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Casio">
+    <img src="img/Cso6.jpeg" onclick="verImagen(this.src)">
+    <h2>Casio Edfc Bicolor Dorado Tablero Blanco Dorado y Funciones Juntas</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐⭐</div>
+    <p>$160.000 COP</p>
+    <button onclick="agregarCarrito('Casio Edfc Bicolor Dorado Tablero Blanco Dorado y Funciones Juntas',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Casio">
+    <img src="img/Cso7.jpeg" onclick="verImagen(this.src)">
+    <h2>Casio Edfc Dorado Tablero Dorado Blanco</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐</div>
+    <p>$150.000 COP</p>
+    <button onclick="agregarCarrito('Casio Edfc Dorado Tablero Dorado Blanco',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Casio">
+    <img src="img/Cso8.jpeg" onclick="verImagen(this.src)">
+    <h2>Casio Edfc Plateado Tablero Azul Oscuro</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐⭐</div>
+    <p>$159.000 COP</p>
+    <button onclick="agregarCarrito('Casio Edfc Plateado Tablero Azul Oscuro',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Casio">
+    <img src="img/Cso10.jpeg" onclick="verImagen(this.src)">
+    <h2>Casio Edfc Dorado Tablero Blanco Negro</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐</div>
+    <p>$149.000 COP</p>
+    <button onclick="agregarCarrito('Casio Edfc Dorado Tablero Blanco Negro',150000)">Comprar</button>
+</div>
+
+
+
+
+<div class="producto" data-marca="Tissot">
+    <img src="img/Tsst1.jpeg" onclick="verImagen(this.src)">
+    <h2>Tissot Metal Plateado Tablero Negro-Negro</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐</div>
+    <p>$150.000 COP</p>
+    <button onclick="agregarCarrito('Tissot Metal Plateado Tablero Negro-Negro',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Tissot">
+    <img src="img/Tsst2.jpeg" onclick="verImagen(this.src)">
+    <h2>Tissot Metal Negro Tablero Negro-Negro</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐</div>
+    <p>$150.000 COP</p>
+    <button onclick="agregarCarrito('Tissot Metal Negro Tablero Negro-Negro',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Tissot">
+    <img src="img/Tsst3.jpeg" onclick="verImagen(this.src)">
+    <h2>Tissot T-Rce Goma Blanca Tablero Negro Plateado</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐</div>
+    <p>$150.000 COP</p>
+    <button onclick="agregarCarrito('Tissot T-Rce Goma Blanca Tablero Negro Plateado',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Tissot">
+    <img src="img/Tsst4.jpeg" onclick="verImagen(this.src)">
+    <h2>Tissot Metal Bicolor Tablero Plateado</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐</div>
+    <p>$150.000 COP</p>
+    <button onclick="agregarCarrito('Tissot Metal Bicolor Tablero Plateado',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Tissot">
+    <img src="img/Tsst5.jpeg" onclick="verImagen(this.src)">
+    <h2>Tissot Goma Blanca Tablero Blanco Oro Rosa</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐</div>
+    <p>$150.000 COP</p>
+    <button onclick="agregarCarrito('Tissot Goma Blanca Tablero Blanco Oro Rosa',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Tissot">
+    <img src="img/Tsst6.jpeg" onclick="verImagen(this.src)">
+    <h2>Tissot Goma Cafe Tablero Cafe Oro Rosa</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐</div>
+    <p>$150.000 COP</p>
+    <button onclick="agregarCarrito('Tissot Goma Cafe Tablero Cafe Oro Rosa',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Tissot">
+    <img src="img/Tsst7.jpeg" onclick="verImagen(this.src)">
+    <h2>Tissot Metalico PRX Dorado Tablero Plateado</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐</div>
+    <p>$130.000 COP</p>
+    <button onclick="agregarCarrito('Tissot Metalico PRX Dorado Tablero Plateado',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Tissot">
+    <img src="img/Tsst8.jpeg" onclick="verImagen(this.src)"> 
+    <h2>Tissot Metalico PRX Plateado Tablero Verde</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐</div>
+    <p>$130.000 COP</p>
+    <button onclick="agregarCarrito('Tissot Metalico PRX Plateado Tablero Verde',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Tissot">
+    <img src="img/Tsst9.jpeg" onclick="verImagen(this.src)">
+    <h2>Tissot Metalico PRX Plateado Tablero Negro</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐</div>
+    <p>$130.000 COP</p>
+    <button onclick="agregarCarrito('Tissot  Metalico PRX Plateado Tablero Negro',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Tissot">
+    <img src="img/Tsst10.jpeg" onclick="verImagen(this.src)">
+    <h2>Tissot Metalico PRX Bicolor Dorado Tablero Plateado</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐</div>
+    <p>$130.000 COP</p>
+    <button onclick="agregarCarrito('Tissot Metalico PRX Bicolor Dorado Tablero Plateado',150000)">Comprar</button>
+</div>
+
+
+
+
+<div class="producto" data-marca="Orient">
+    <img src="img/Ornt1.jpeg" onclick="verImagen(this.src)">
+    <h2>Orient Metal 2025 bicolor tablero negro</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐</div>
+    <p>$140.000 COP</p>
+    <button onclick="agregarCarrito('Orient Metal 2025 bicolor tablero negro',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Orient">
+    <img src="img/Ornt2.jpeg" onclick="verImagen(this.src)">
+    <h2>Orient Cronógrafo Cuero Café Dorado Tablero Beige</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐</div>
+    <p>$150.000 COP</p>
+    <button onclick="agregarCarrito('Orient Cronógrafo Cuero Café Dorado Tablero Beige',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Orient">
+    <img src="img/Ornt3.jpeg" onclick="verImagen(this.src)">
+    <h2>Orient Cronógrafo Cuero Café Dorado Tablero Negro</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐</div>
+    <p>$150.000 COP</p>
+    <button onclick="agregarCarrito('Orient Cronógrafo Cuero Café Dorado Tablero Negro',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Orient">
+    <img src="img/Ornt4.jpeg" onclick="verImagen(this.src)">
+    <h2>Orient Cronógrafo Cuero Azul Tablero Azul</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐</div>
+    <p>$150.000 COP</p>
+    <button onclick="agregarCarrito('Orient Cronógrafo Cuero Azul Tablero Azul',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Orient">
+    <img src="img/Ornt5.jpeg" onclick="verImagen(this.src)">
+    <h2>Orient Clasico 420 Cuero Cafe Claro Tablero Plateado</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐</div>
+    <p>$150.000 COP</p>
+    <button onclick="agregarCarrito('Orient Clasico 420 Cuero Cafe Claro Tablero Plateado',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Orient">
+    <img src="img/Ornt6.jpeg" onclick="verImagen(this.src)">
+    <h2>Orient Cuero Negro Tablero Plateado Negro</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐</div>
+    <p>$150.000 COP</p>
+    <button onclick="agregarCarrito('Orient Cuero Negro Tablero Plateado Negro',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Orient">
+    <img src="img/Ornt7.jpeg" onclick="verImagen(this.src)">
+    <h2>Orient Cronógrafo Cuero Café Plateado Tablero</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐</div>
+    <p>$130.000 COP</p>
+    <button onclick="agregarCarrito('Orient Cronógrafo Cuero Café Plateado Tablero',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Orient">
+    <img src="img/Ornt8.jpeg" onclick="verImagen(this.src)">
+    <h2>Orient Cuero Negro Tablero Negro Dorado</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐</div>
+    <p>$160.000 COP</p>
+    <button onclick="agregarCarrito('Orient Cuero Negro Tablero Negro Dorado',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Orient">
+    <img src="img/Ornt9.jpeg" onclick="verImagen(this.src)">
+    <h2>Orient Clasico 320 Cuero Cafe Tablero Negro</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐</div>
+    <p>$160.000 COP</p>
+    <button onclick="agregarCarrito('Orient Clasico 320 Cuero Cafe Tablero Negro',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Orient">
+    <img src="img/Ornt10.jpeg" onclick="verImagen(this.src)">
+    <h2>Orient Clasico 420 Cuero Negro Tablero</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐</div>
+    <p>$160.000 COP</p>
+    <button onclick="agregarCarrito('Orient Clasico 420 Cuero Negro Tablero',150000)">Comprar</button>
+</div>
+
+
+
+
+<div class="producto" data-marca="Patek">
+    <img src="img/Ptk1.jpeg" onclick="verImagen(this.src)">
+    <h2>Patek Circones Goma Blanca Tablero Blanco Dorado</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐⭐</div>
+    <p>$165.000 COP</p>
+    <button onclick="agregarCarrito('Patek Circones Goma Blanca Tablero Blanco Dorado',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Patek">
+    <img src="img/Ptk2.jpeg" onclick="verImagen(this.src)">
+    <h2>Patek Circones Goma Negra Tablero Negro Dorado</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐⭐</div>
+    <p>$169.000 COP</p>
+    <button onclick="agregarCarrito('Patek Circones Goma Negra Tablero Negro Dorado',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Patek">
+    <img src="img/Ptk3.jpeg" onclick="verImagen(this.src)">
+    <h2>Patek 2026 Goma Verde Tablero Verde Dorad</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐⭐</div>
+    <p>$159.000 COP</p>
+    <button onclick="agregarCarrito('Patek 2026 Goma Verde Tablero Verde Dorad',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Patek">
+    <img src="img/Ptk4.jpeg" onclick="verImagen(this.src)">
+    <h2>Patek 2026 Goma Negra Tableo Blanco Dorado</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐⭐</div>
+    <p>$159.000 COP</p>
+    <button onclick="agregarCarrito('Patek 2026 Goma Negra Tableo Blanco Dorado',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Patek">
+    <img src="img/Ptk5.jpeg" onclick="verImagen(this.src)">
+    <h2>Patek 2026 Goma Azul Tablero Azul Dorado</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐⭐</div>
+    <p>$159.000 COP</p>
+    <button onclick="agregarCarrito('Patek 2026 Goma Azul Tablero Azul Dorado',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Patek">
+    <img src="img/Ptk6.jpeg" onclick="verImagen(this.src)">
+    <h2>Patek 2026 Goma Naranja Tablero Negro Plateado</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐⭐</div>
+    <p>$159.000 COP</p>
+    <button onclick="agregarCarrito('Patek 2026 Goma Naranja Tablero Negro Plateado',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Patek">
+    <img src="img/Ptk7.jpeg" onclick="verImagen(this.src)">
+    <h2>Patek 2026 Goma Cafe Tablero Cafe Dorado</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐⭐</div>
+    <p>$159.000 COP</p>
+    <button onclick="agregarCarrito('Patek 2026 Goma Cafe Tablero Cafe Dorado',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Patek">
+    <img src="img/Ptk8.jpeg" onclick="verImagen(this.src)">
+    <h2>Patek 2026 Bicolor Dorado Tablero Blanco</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐⭐</div>
+    <p>$159.000 COP</p>
+    <button onclick="agregarCarrito('Patek 2026 Bicolor Dorado Tablero Blanco',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Patek">
+    <img src="img/Ptk9.jpeg" onclick="verImagen(this.src)">
+    <h2>Patek Plateado Tablero Blanco</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐⭐</div>
+    <p>$159.000 COP</p>
+    <button onclick="agregarCarrito('Patek Plateado Tablero Blanco',150000)">Comprar</button>
+</div>
+
+<div class="producto" data-marca="Patek">
+    <img src="img/Ptk10.jpeg" onclick="verImagen(this.src)">
+    <h2>Patek Bicolor Dorado Tablero Blanco</h2>
+    <p class="estado disponible">Disponible</p>
+    <div class="estrellas">⭐⭐⭐⭐⭐⭐</div>
+    <p>$159.000 COP</p>
+    <button onclick="agregarCarrito('Patek Bicolor Dorado Tablero Blanco',150000)">Comprar</button>
+</div>
+
+
+</main>
+
+<div id="carrito" class="carrito oculto">
+    <img src="img/logo.png" class="logo-carrito">
+    <h2>Carrito</h2>
+    <ul id="lista-carrito"></ul>
+    <p>Total: $<span id="total">0</span> COP</p>
+
+    <h3>Método de pago</h3>
+    <label><input type="radio" name="pago" value="Nequi"> Nequi</label><br>
+    <label><input type="radio" name="pago" value="Bancolombia"> Bancolombia</label><br>
+    <label><input type="radio" name="pago" value="Daviplata"> Daviplata</label><br>
+    <label><input type="radio" name="pago" value="Contra entrega"> Efectivo contra entrega</label><br>
+
+    <button onclick="pagar()">Pagar</button>
+    <button onclick="vaciarCarrito()">Vaciar</button>
+    <button onclick="cerrarCarrito()">Cerrar</button>
+</div>
+
+<div id="visorImagen" onclick="cerrarImagen()">
+    <img id="imagenGrande">
+</div>
+
+
+<footer>
+    <p>📍 Cali, Colombia</p>
+    <p>📲 WhatsApp: +57 317 702 2952</p>
+    <p>© 2026 TimeStore</p>
+</footer>
+<!-- BOTONES REDES SOCIALES -->
+<div class="redes-flotantes">
+    <a href="https://wa.me/573177022952" target="_blank" class="btn-red whatsapp">
+        <img src="img/WhatsappLogo.jpg" alt="WhatsApp">
+    </a>
+
+    <a href="https://www.instagram.com/time_store_22" target="_blank" class="btn-red instagram">
+        <img src="img/InstagramLogo.jpeg" alt="Instagram">
+    </a>
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,392 @@
+/* ===== RESET BÁSICO ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* ===== CUERPO MODO OSCURO ===== */
+body {
+    background: linear-gradient(180deg, #0b0b0b, #121212);
+    color: #d4af37;
+}
+
+/* ===== HEADER ===== */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    border-bottom: 2px solid gold;
+    background: #0b0b0b;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    width: 90px;      /* 👈 tamaño correcto */
+    height: auto;
+}
+
+.header h1 {
+    font-size: 22px;  /* 👈 texto elegante */
+    color: gold;
+    margin: 0;
+}
+
+
+/* ===== BOTÓN CARRITO ===== */
+#btn-carrito {
+    background: #c9a227;
+    color: #000;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ===== MARCAS ===== */
+.marcas {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 25px;
+    flex-wrap: wrap;
+    background: #0b0b0b;
+    border-bottom: 2px solid #d4af37;
+}
+
+.marcas img {
+    width: 120px;          /* MÁS GRANDES */
+    height: 120px;         /* CUADRADAS */
+    object-fit: contain;   /* No se deforman */
+    padding: 10px;
+    background: #111;
+    border: 2px solid #d4af37; /* BORDE DORADO */
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* EFECTO LUJOSO AL PASAR EL MOUSE */
+.marcas img:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.7);
+}
+
+/* ===== BUSCADOR ===== */
+#buscador {
+    display: block;
+    margin: 20px auto;
+    width: 60%;
+    padding: 12px;
+    border-radius: 25px;
+    border: none;
+    outline: none;
+    background: #1a1a1a;
+    color: #d4af37;
+}
+
+/* ===== CONTENEDOR PRODUCTOS ===== */
+.contenedor {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 relojes por fila */
+    gap: 30px;
+    padding: 40px;
+}
+
+/* ===== TARJETA PRODUCTO ===== */
+.producto {
+    background: linear-gradient(180deg, #141414, #0d0d0d);
+    border-radius: 18px;
+    padding: 18px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+    transition: 0.3s;
+}
+
+.producto:hover {
+    transform: translateY(-6px);
+}
+
+/* ===== IMAGEN RELOJ ===== */
+.producto img {
+    width: 100%;
+    max-height: 260px;
+    object-fit: contain;
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+/* ===== TEXTO ===== */
+.producto h2 {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.estrellas {
+    color: #c9a227;
+    margin: 8px 0;
+}
+
+.producto p {
+    font-size: 15px;
+}
+
+/* ===== ESTADO ===== */
+.estado.disponible {
+    color: #2ecc71;
+    font-weight: bold;
+}
+
+/* ===== BOTÓN COMPRAR ===== */
+.producto button {
+    margin-top: 15px;
+    background: linear-gradient(135deg, #c9a227, #f5d76e);
+    color: #000;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.producto button:hover {
+    background: #f5d76e;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1200px) {
+    .contenedor {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ===== BORDE GENERAL DORADO ===== */
+header,
+.marcas,
+.contenedor {
+    border: 1px solid rgba(201, 162, 39, 0.4);
+}
+
+/* ===== TARJETAS CON BORDE DORADO ===== */
+.producto {
+    border: 1.5px solid rgba(201, 162, 39, 0.6);
+    position: relative;
+}
+
+/* Línea dorada decorativa superior */
+.producto::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10%;
+    width: 80%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #c9a227, transparent);
+}
+
+/* ===== BOTÓN CARRITO BORDE DORADO ===== */
+#btn-carrito {
+    border: 2px solid #c9a227;
+}
+
+/* ===== BUSCADOR BORDE DORADO ===== */
+#buscador {
+    border: 1.5px solid rgba(201, 162, 39, 0.6);
+}
+
+/* ===== EFECTO DORADO AL PASAR EL MOUSE ===== */
+.producto:hover {
+    box-shadow: 0 0 0 1px #c9a227, 0 15px 35px rgba(201,162,39,0.25);
+}
+
+/* ===== MARCOS DORADOS EN IMÁGENES ===== */
+.producto img {
+    border: 1px solid rgba(201, 162, 39, 0.4);
+    border-radius: 12px;
+    padding: 8px;
+    background: #0b0b0b;
+}
+
+/* CONTENEDOR REDES */
+.redes-flotantes {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 2000;
+}
+
+/* BOTONES */
+.btn-red {
+    width: 55px;
+    height: 55px;
+    background: #111;
+    border: 2px solid gold;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 15px rgba(255,215,0,0.4);
+    transition: transform 0.3s;
+}
+
+.btn-red:hover {
+    transform: scale(1.1);
+}
+
+/* ICONOS */
+.btn-red img {
+    width: 28px;
+    height: 28px;
+}
+
+/* COLORES POR RED */
+.whatsapp {
+    background: #0f3d2e;
+}
+
+.instagram {
+    background: linear-gradient(45deg,#f58529,#dd2a7b,#8134af);
+}
+
+/* ---------- PRODUCTO ---------- */
+.producto img {
+    width: 100%;
+    border-radius: 15px;
+    cursor: zoom-in;
+}
+
+/* ---------- VISOR IMAGEN GRANDE ---------- */
+#visorImagen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+#visorImagen img {
+    max-width: 85%;
+    max-height: 85%;
+    border-radius: 18px;
+    border: 2px solid #c9a227;
+    box-shadow: 0 0 40px rgba(201,162,39,0.6);
+    animation: zoom 0.3s ease;
+}
+
+@keyframes zoom {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* ---------- BARRA DE STOCK ---------- */
+.stock-bar {
+    width: 100%;
+    height: 8px;
+    background: #222;
+    border: 1px solid #c9a227;
+    border-radius: 10px;
+    margin: 10px 0;
+    overflow: hidden;
+}
+
+.stock-nivel {
+    width: 50%; /* CAMBIA EL PORCENTAJE */
+    height: 100%;
+    background: linear-gradient(90deg, #c9a227, #f5e08e);
+}
+
+.stock-texto {
+    font-size: 13px;
+    color: #c9a227;
+    text-align: center;
+}
+
+/* CARRITO FLOTANTE */
+.carrito {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    width: 350px;
+    background: #0b0b0b;
+    border: 2px solid gold;
+    padding: 15px;
+    z-index: 1000;
+    box-shadow: 0 0 20px rgba(255,215,0,0.4);
+}
+
+/* OCULTAR */
+.oculto {
+    display: none;
+}
+
+/* LOGO EN CARRITO */
+.logo-carrito {
+    width: 70px;
+    display: block;
+    margin: 0 auto 10px;
+}
+
+/* BOTONES */
+.carrito button {
+    width: 70%;
+    background: gold;
+    color: black;
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+
+/* LOGO DENTRO DEL CARRITO */
+.logo-carrito {
+    width: 80px;      /* controla el tamaño */
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto 10px;
+}
+
+/* RESPONSIVE PARA CELULAR */
+@media (max-width: 600px) {
+    .logo-carrito {
+        width: 60px;
+    }
+}
+
+
+@media (max-width: 900px) {
+    .contenedor {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .contenedor {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    #buscador {
+        width: 85%;
+    }
+}
